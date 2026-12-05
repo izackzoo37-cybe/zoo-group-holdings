@@ -12,7 +12,7 @@ export default function Partnerships() {
       <Section tone="ivory">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.3fr]">
           <Heading eyebrow="Get in touch" title="Start the conversation." />
-          <EnquiryForm defaultType="Business partnership" types={enquiryTypes.filter((t) => t !== "Career application" && t !== "General enquiry")} />
+          <div id="enquiry" className="scroll-mt-28"><EnquiryForm defaultType="Business partnership" types={enquiryTypes.filter((t) => t !== "Career application" && t !== "General enquiry")} /></div>
         </div>
       </Section>
     </>

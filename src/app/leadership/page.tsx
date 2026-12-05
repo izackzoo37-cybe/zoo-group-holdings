@@ -21,7 +21,7 @@ export default function Leadership() {
                 <h2 className="eyebrow mb-6">{t}{group.length > 1 ? "s" : ""}</h2>
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                   {group.map((l) => (
-                    <article key={l.slug} className="border border-obsidian/10 bg-white">
+                    <article key={l.slug} className="card">
                       {l.photo && <img src={l.photo} alt={`Portrait of ${l.name}`} className="aspect-[4/5] w-full object-cover" loading="lazy" />}
                       <div className="p-6">
                         <h3 className="font-serif text-3xl">{l.name}</h3>

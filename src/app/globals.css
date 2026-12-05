@@ -2,22 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
-html { scroll-behavior: smooth; }
+/* ---------- Tokens ----------
+   --accent-ink: gold used for *text* (eyebrows, small links).
+   Bright gold (#D4AF37) only passes contrast on dark surfaces (9.5:1 on obsidian);
+   on ivory/white it drops to ~2.4:1, so light surfaces use a deeper gold (5.1:1). */
+:root {
+  color-scheme: light;
+  --accent-ink: #7D6328;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 76px;
+}
+/* Context variables inherit from the *nearest* surface, so nesting (a dark card on a light page or the reverse) just works. */
+:root, .bg-white, .bg-ivory, .on-light { --accent-ink: #7D6328; --focus-ring: #080808; }
+.bg-obsidian, .bg-charcoal, .on-dark { --accent-ink: #D4AF37; --focus-ring: #D4AF37; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 body { @apply bg-ivory text-obsidian font-sans antialiased; overflow-x: hidden; }
 ::selection { background: #D4AF37; color: #080808; }
 
+/* Interactive feedback: every link/button gets a short, consistent colour transition and a pointer. */
+a, button, summary, [role="button"], select, input[type="checkbox"], input[type="file"] { cursor: pointer; }
+a, button { transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, opacity 200ms ease; }
+button:disabled { cursor: not-allowed; }
+
+/* Visible keyboard focus everywhere (mouse clicks don't show it), coloured for the surface it sits on. */
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+main:focus { outline: none; }
+
 @layer components {
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
-  .eyebrow { @apply font-display text-[11px] font-medium uppercase tracking-eyebrow text-gold-muted; }
-  .h-display { @apply font-serif font-light leading-[1.04] tracking-tight; }
-  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 px-7 py-3 font-display text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300; }
+  .eyebrow { @apply font-display text-[11px] font-medium uppercase tracking-eyebrow; color: var(--accent-ink); }
+  .h-display { @apply font-serif font-light leading-[1.04] tracking-tight; text-wrap: balance; }
+  .text-link { @apply inline-flex min-h-[44px] items-center gap-2 font-display text-xs font-medium uppercase tracking-[0.18em]; color: var(--accent-ink); }
+  .text-link:hover { @apply text-obsidian; }
+  .on-dark .text-link:hover, .bg-obsidian .text-link:hover, .bg-charcoal .text-link:hover { @apply text-white; }
+  .text-link .arrow, .icon-move { transition: transform 200ms var(--ease-out); }
+  .text-link:hover .arrow, .group:hover .arrow, .text-link:hover .icon-move { transform: translateX(4px); }
+
+  /* Buttons. One primary per view: gold on dark surfaces, dark on light surfaces.
+     Secondary: ghost (on dark) / outline (on light). Sizes: default 48px, .btn-sm 44px. */
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 border border-transparent px-7 py-3 text-center font-display text-[12px] font-semibold uppercase leading-snug tracking-[0.18em] active:translate-y-px disabled:pointer-events-none disabled:opacity-60; }
+  .btn-sm { @apply min-h-[44px] px-5 text-[11px]; }
   .btn-gold { @apply bg-gold text-obsidian hover:bg-white; }
-  .btn-ghost { @apply border border-white/40 text-white hover:border-gold hover:text-gold; }
+  .btn-ghost { @apply border-white/40 text-white hover:border-gold hover:text-gold; }
   .btn-dark { @apply bg-obsidian text-white hover:bg-gold hover:text-obsidian; }
-  .field { @apply w-full border border-obsidian/20 bg-white px-4 py-3 text-[15px] outline-none transition-colors focus:border-gold; }
+  .btn-outline { @apply border-obsidian/30 text-obsidian hover:border-obsidian hover:bg-obsidian hover:text-white; }
+  .btn .icon { @apply shrink-0 transition-transform duration-200; }
+  .btn:hover .icon-move, .group:hover .icon-move { transform: translateX(3px); }
+
+  /* Cards. .card is a static surface; .card-link adds the interactive treatment (only on things you can click). */
+  .card { @apply border border-obsidian/10 bg-white; }
+  .card-link { @apply transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_18px_40px_-24px_rgba(8,8,8,0.35)] active:translate-y-0; }
+  .card-dark { @apply border border-white/10 bg-charcoal; }
+  .card-dark.card-link { @apply hover:border-gold/60 hover:bg-[#1c1c1c] hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)]; }
+
+  .field { @apply w-full border border-obsidian/25 bg-white px-4 py-3 text-base outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-obsidian/45 hover:border-obsidian/40; }
+  .field:focus { border-color: #080808; box-shadow: 0 0 0 1px #080808; }
+  .field[aria-invalid="true"] { border-color: #B42318; box-shadow: 0 0 0 1px #B42318; }
+  select.field { @apply appearance-none bg-no-repeat pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23080808' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 1rem center; }
+  input[type="file"].field { @apply py-2.5 text-sm; }
+  input[type="file"].field::file-selector-button { @apply mr-4 cursor-pointer border-0 bg-obsidian px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-white; }
 }
+
+/* ---------- Scroll reveal ----------
+   Content is visible by default. Only when JS is running (html.js, set inline before paint)
+   do .reveal elements start hidden; a tiny observer in layout adds .is-in as they enter view.
+   No JS, slow hydration, print or reduced motion => content is simply shown. */
+.reveal { transition: opacity 700ms var(--ease-out) var(--reveal-delay, 0ms), transform 700ms var(--ease-out) var(--reveal-delay, 0ms); }
+html.js .reveal:not(.is-in) { opacity: 0; transform: translate3d(0, var(--reveal-y, 24px), 0); }
+.reveal-line { transform-origin: left; }
+html.js .reveal-line:not(.is-in) { opacity: 1; transform: scaleX(0); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  html.js .reveal:not(.is-in) { opacity: 1; transform: none; }
 }
+@media print { html.js .reveal:not(.is-in) { opacity: 1; transform: none; } }
+
+/* ---------- Hero entrance (pure CSS: plays on first paint, no wait for hydration) ---------- */
+@keyframes rise { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: none; } }
+@keyframes cue { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(6px); opacity: 1; } }
+.anim-rise { animation: rise 900ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.anim-fade-up { animation: fade-up 800ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.anim-cue { animation: cue 2.2s ease-in-out infinite; }

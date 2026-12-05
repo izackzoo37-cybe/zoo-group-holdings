@@ -16,6 +16,8 @@ export interface Business {
   /** Official external site. Leave undefined until supplied — never invent URLs. */
   website?: string;
   logo?: string;
+  /** Screenshot of the live website, shown on the business page. Only add for sites that are actually live. */
+  preview?: { src: string; width: number; height: number; alt: string };
   order: number;
   archived?: boolean;
 }
@@ -67,13 +69,25 @@ export const businesses: Business[] = [
     name: "Zoo Business Hub",
     industry: "Business Development",
     type: "Owned brand",
-    status: "In development",
-    short: "Business opportunities, entrepreneurship and commercial development.",
+    status: "Operating",
+    short: "A membership platform helping businesses build, connect and grow.",
     overview:
-      "Zoo Business Hub focuses on business opportunities, entrepreneurship and commercial development.",
+      "Zoo Business Hub is a membership platform for businesses. Members get business support services, practical resources, access to opportunities and a community of other member businesses.",
     purpose: "To connect enterprises and entrepreneurs with opportunities to grow.",
-    offerings: ["Business opportunities", "Entrepreneurship support", "Commercial development"],
-    developments: [],
+    offerings: [
+      "Business services: registration support, branding, marketing and consultation",
+      "Resources: templates, guides, courses and checklists",
+      "Opportunities: funding, tenders and partnerships",
+      "Member business directory and events",
+    ],
+    developments: ["Zoo Business Hub is live and accepting members."],
+    website: "https://invest.zoogroupholdings.co.ke/",
+    preview: {
+      src: "/brand/businesses/zoo-business-hub-preview.webp",
+      width: 766,
+      height: 672,
+      alt: "Zoo Business Hub homepage, headed Build. Connect. Grow., with buttons to become a member or compare packages.",
+    },
     order: 4,
   },
   {
