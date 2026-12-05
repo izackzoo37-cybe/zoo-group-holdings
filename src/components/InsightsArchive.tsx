@@ -30,7 +30,7 @@ export function InsightsArchive({ articles }: { articles: Article[] }) {
           <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
             {cats.map((c) => (
               <button key={c} type="button" onClick={() => setCat(c)} aria-pressed={cat === c}
-                className={`min-h-[44px] px-4 font-display text-[11px] font-medium uppercase tracking-[0.16em] ${cat === c ? "bg-obsidian text-white" : "border border-obsidian/20 hover:border-obsidian"}`}>{c}</button>
+                className={`min-h-[44px] rounded-full px-5 font-display text-[11px] font-medium uppercase tracking-[0.16em] ${cat === c ? "bg-obsidian text-white" : "border border-obsidian/20 hover:border-obsidian"}`}>{c}</button>
             ))}
           </div>
         )}

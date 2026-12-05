@@ -133,7 +133,7 @@ export default function Home() {
           <ul className="mt-10 flex flex-wrap justify-center gap-3 text-xs">
             {[["Partnership enquiries", "Business partnership"], ["Corporate collaboration", "Corporate client enquiry"], ["Business proposals", "General proposal"], ["Institutional partnerships", "Institutional collaboration"]].map(([l, t]) => (
               <li key={l}>
-                <Link href={`/partnerships?type=${encodeURIComponent(t)}#enquiry`} className="inline-flex min-h-[48px] items-center border border-white/25 px-5 font-display uppercase tracking-[0.18em] hover:border-gold hover:bg-gold hover:text-obsidian">{l}</Link>
+                <Link href={`/partnerships?type=${encodeURIComponent(t)}#enquiry`} className="inline-flex min-h-[48px] items-center rounded-full border border-white/25 px-6 font-display uppercase tracking-[0.18em] hover:border-gold hover:bg-gold hover:text-obsidian">{l}</Link>
               </li>
             ))}
           </ul>

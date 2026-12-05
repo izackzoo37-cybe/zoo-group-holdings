@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Briefcase, ChevronRight, Code2, GraduationCap, Plus, ShoppingBag, Users, type LucideIcon } from "lucide-react";
@@ -6,9 +7,18 @@ import type { Business, BusinessStatus } from "@/content/businesses";
 
 type Crumb = { label: string; href: string };
 
-export function PageHeader({ eyebrow, title, intro, crumbs }: { eyebrow: string; title: string; intro?: string; crumbs?: Crumb[] }) {
+/** Inner-page hero. `image` shows the shared hero photograph behind a heavy overlay; pass image={false} for a plain header. */
+export function PageHeader({ eyebrow, title, intro, crumbs, image = true }: { eyebrow: string; title: string; intro?: string; crumbs?: Crumb[]; image?: boolean }) {
   return (
     <section className="relative overflow-hidden bg-obsidian pb-20 pt-32 text-white md:pb-28 md:pt-40">
+      {image && (
+        <>
+          <Image src="/brand/hero-background.webp" alt="" fill priority sizes="100vw" quality={75} aria-hidden
+            className="pointer-events-none object-cover object-[50%_40%] opacity-60" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/55" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-obsidian to-transparent" />
+        </>
+      )}
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(212,175,55,0.10),transparent_55%)]" />
       <div className="container-x relative">
         {crumbs && crumbs.length > 0 && (

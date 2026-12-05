@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
@@ -14,16 +15,25 @@ export function Hero() {
 
   return (
     <section aria-label="Introduction" className="on-dark relative flex min-h-[100svh] items-center overflow-hidden bg-obsidian text-white">
-      {/* Abstract architectural backdrop: CSS/SVG only, no image weight. Parallax is a progressive enhancement. */}
-      <motion.div aria-hidden style={{ y }} className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_30%,rgba(212,175,55,0.14),transparent_55%)]" />
-        <svg className="absolute right-[-10%] top-0 h-full w-[70%] opacity-[0.18]" viewBox="0 0 600 900" fill="none" preserveAspectRatio="xMidYMid slice">
+      {/* Photographic backdrop. Overlays keep the headline at AA contrast; parallax is a progressive enhancement. */}
+      <motion.div aria-hidden style={{ y }} className="absolute inset-0 -bottom-[120px]">
+        <Image src="/brand/hero-background.webp" alt="" fill priority sizes="100vw" quality={80}
+          className="anim-hero-bg object-cover object-[50%_45%]" />
+      </motion.div>
+      {/* Mobile: text spans the full width, so dim the whole photo evenly. Desktop: dark on the text side, photo shows on the right. */}
+      <div aria-hidden className="absolute inset-0 bg-obsidian/70 lg:bg-obsidian/35" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/75 to-obsidian/20 lg:via-obsidian/80 lg:to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-obsidian/80 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-obsidian to-transparent" />
+
+      {/* Gold architectural lines, drawn in on load above the photo. Decorative only. */}
+      <motion.div aria-hidden style={{ y }} className="pointer-events-none absolute inset-0">
+        <svg className="absolute right-[-10%] top-0 h-full w-[70%] opacity-[0.3]" viewBox="0 0 600 900" fill="none" preserveAspectRatio="xMidYMid slice">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
             <motion.path key={i} d={`M${80 + i * 70} 900 L${80 + i * 70} ${520 - i * 55} L${300 + i * 40} ${120 + i * 20}`} stroke="#D4AF37" strokeWidth="1"
               initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.2, delay: 0.4 + i * 0.12, ease: "easeOut" }} />
           ))}
         </svg>
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-obsidian to-transparent" />
       </motion.div>
 
       <div className="container-x relative z-10 pb-24 pt-32">
